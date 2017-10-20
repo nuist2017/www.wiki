@@ -14,3 +14,13 @@
 **3. 同步、异步和延迟的脚本**
 
 * JavaScript第一次添加到Web浏览器时，还没有API可以用来遍历和操作文档的结构和内容。文档还在载入是，JavaScript影响文档内容的唯一方法是快速生成内容，使用document.write()方法。
+
+**4. 事件驱动的JavaScript**
+
+* 我们通过注册事件处理程序函数来写程序，之后在注册事件发生时异步调用这些函数。如，想要为常用操作气筒键盘快捷键的Web应用会为键盘事件注册事件处理程序。甚至非交互的程序也要使用事件。如想要写一个分析文档结构并自动生成文档内容的表格的程序。程序不需要用户输入事件的事件处理程序，但它还是会注册onload事件处理程序，这样就可以知道文档在什么时候载入完成并可以生成表格了。
+* 事件都有名字如click、change、load、mouseover、keypress或者readystatchange，指发生事件的通用类型。事件还有目标，它是一个对象，并且事件就是在该对象上面发生的。
+* 如果要程序响应一个事件，写一个函数叫“事件处理程序”、“事件监听器”或者“回调”，然后注册这个函数，这样它就会在事件发生时调用它。可以通过HTML属性来完成，但我们不鼓励将JavaScript代码和HTML内容混在一起；注册事件处理程序的常用做法是把JavaScript函数赋值给目标对象的属性，类似下面的代码：
+`window.onload=function() {...}; //=表达式，末尾加“;”`
+`document.getElementById("button1").onclick=function() {...};`
+`function handleResponse() {...} //定义函数结尾不用加“;”`
+`request.onreadystatechange=hanleResponse;`
