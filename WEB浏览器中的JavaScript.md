@@ -28,3 +28,12 @@
     `function handleResponse() {...} //定义函数结尾不用加“;”`
 
     `request.onreadystatechange=hanleResponse;`
+
+注意在上面的任何代码里没有函数调用：只是把函数本身赋值给这些属性。浏览器会在事件发生时执行调用。
+有些事件的目标是文档元素，它们会经常往上传递给文档树，这个过程叫做“冒泡”。例如，如果用户在<button>元素上单击鼠标，单击事件就会在按钮上触发，如果注册在按钮上的函数没有处理（并且冒泡停止）该事件，事件会冒泡到按钮嵌套的容器元素，这样任何注册在容器元素上的单击事件都会被调用。
+
+如果需要为一个事件注册多个事件处理函数，或者如果想要写一个可以安全注册事件处理程序的代码模块，就算另一个模块已经为相同的目标上的相同事件注册了一个处理程序，也需要用到李毅中事件处理程序注册技术。大部分可以成为事件目标的对象都有一个叫做addEventListener()的方法，允许注册多个监听器：
+
+`window.addEventListener("load",function() {...},false);`
+
+`request.addEventListener("readystatechange",function() {...},false);`
