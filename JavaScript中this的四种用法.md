@@ -1,4 +1,4 @@
-﻿##javascript中this的四种用法
+﻿## javascript中this的四种用法
 
 **this**
 
@@ -29,3 +29,7 @@ console.log(myObject.getValue()); // => 100`
 
 getValue()属于对象myObject，并由于myObuject进行调用，因此this指向对象myObject。
 **2)函数没有所属对象，指向全局对象**
+
+***
+
+http://www.cnblogs.com/snandy/p/4773184.html
