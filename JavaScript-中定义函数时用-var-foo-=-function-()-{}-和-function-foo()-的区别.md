@@ -1,10 +1,13 @@
 作者：严肃
 链接：https://www.zhihu.com/question/19878052/answer/32361868
 
-这个问题其实非常好，最关键的区别在于JavaScript 函数和变量声明的“提前”（hoist）行为。the Google style guide 建议我们采用方法一。简单的说  如果我们使用 匿名函数var FUNCTION_NAME = function() { /* FUNCTION_BODY */}; 
-这种方式， 编译后变量声明FUNCTION_NAME 会“被提前”了，但是他的赋值（也就是FUNCTION_BODY）并不会被提前。也就是，匿名函数只有在被调用时才被初始化。如果我们使用 function FUNCTION_NAME () 
-{ /* FUNCTION_BODY */}; 
-这种方式， 编译后函数声明和他的赋值都会被提前。也就是说函数声明过程在整个程序执行之前的预处理就完成了，所以只要处于同一个作用域，就可以访问到，即使在定义之前调用它也可以。请先看一个例子
+　　这个问题其实非常好，最关键的区别在于JavaScript 函数和变量声明的“提前”（hoist）行为。the Google style guide 建议我们采用方法一。简单的说  如果我们使用 匿名函数`var FUNCTION_NAME = function() { /* FUNCTION_BODY */};` 
+这种方式， 编译后变量声明FUNCTION_NAME 会“被提前”了，但是他的赋值（也就是FUNCTION_BODY）并不会被提前。也就是，匿名函数只有在被调用时才被初始化。如果我们使用 `function FUNCTION_NAME () 
+{ /* FUNCTION_BODY */}; `
+
+    
+　　这种方式， 编译后函数声明和他的赋值都会被提前。也就是说函数声明过程在整个程序执行之前的预处理就完成了，所以只要处于同一个作用域，就可以访问到，即使在定义之前调用它也可以。请先看一个例子
+
 <pre>
 function hereOrThere() { //function statement
   return 'here';
@@ -16,7 +19,8 @@ function hereOrThere() {
   return 'there';
 }
 </pre>
-我们会发现alert(hereOrThere) 语句执行时会alert('there')！这里的行为其实非常出乎意料，主要原因是JavaScript 函数声明的“提前”行为，简而言之，就是Javascript允许我们在变量和函数被声明之前使用它们，而第二个定义覆盖了第一种定义。换句话说，上述代码编译之后相当于
+    
+　　我们会发现alert(hereOrThere) 语句执行时会alert('there')！这里的行为其实非常出乎意料，主要原因是JavaScript 函数声明的“提前”行为，简而言之，就是Javascript允许我们在变量和函数被声明之前使用它们，而第二个定义覆盖了第一种定义。换句话说，上述代码编译之后相当于
 <pre>
 function hereOrThere() { //function statement
   return 'here';
